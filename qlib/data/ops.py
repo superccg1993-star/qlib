@@ -18,10 +18,10 @@ try:
     from ._libs.rolling import rolling_slope, rolling_rsquare, rolling_resi
     from ._libs.expanding import expanding_slope, expanding_rsquare, expanding_resi
 except ImportError:
-    print(
-        "#### Do not import qlib package in the repository directory in case of importing qlib from . without compiling #####"
+    from ._libs.fallback import (
+        rolling_slope, rolling_rsquare, rolling_resi,
+        expanding_slope, expanding_rsquare, expanding_resi,
     )
-    raise
 except ValueError:
     print("!!!!!!!! A error occurs when importing operators implemented based on Cython.!!!!!!!!")
     print("!!!!!!!! They will be disabled. Please Upgrade your numpy to enable them     !!!!!!!!")

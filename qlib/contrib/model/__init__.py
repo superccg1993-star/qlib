@@ -8,7 +8,7 @@ except ModuleNotFoundError:
 try:
     from .double_ensemble import DEnsembleModel
     from .gbdt import LGBModel
-except ModuleNotFoundError:
+except (ModuleNotFoundError, PermissionError):
     DEnsembleModel, LGBModel = None, None
     print(
         "ModuleNotFoundError. DEnsembleModel and LGBModel are skipped. (optional: maybe installing lightgbm can fix it.)"
